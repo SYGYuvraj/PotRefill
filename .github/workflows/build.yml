@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,3 +14,11 @@ jobs:
       - run: gradle build
       - uses: actions/upload-artifact@v4
         with: { name: potrefill-jar, path: build/libs/*.jar }
+      - name: Publish jar as release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          JAR=$(ls build/libs/*.jar | grep -v -e '-sources' -e '-dev' | head -n1)
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest "$JAR" --title "Pot Refill (latest build)" --notes "Built from ${{ github.sha }}"
