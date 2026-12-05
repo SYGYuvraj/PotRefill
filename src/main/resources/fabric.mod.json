@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "potrefill",
+  "version": "2.0.0",
+  "name": "Pot Refill",
+  "description": "Automatically refills chosen hotbar slots with splash potions.",
+  "environment": "client",
+  "entrypoints": { "client": ["potrefill.PotRefill"] },
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}
